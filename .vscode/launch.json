@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": false,
-      "cwd": "/home/haiqbal/Desktop/cursus/C-Module-00/ex01",
-      "program": "/home/haiqbal/Desktop/cursus/C-Module-00/ex01/build/Debug/outDebug",
+      "cwd": "/home/haiqbal/Desktop/cursus/C-Module-00/C-Module-00/ex01",
+      "program": "/home/haiqbal/Desktop/cursus/C-Module-00/C-Module-00/ex01/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
