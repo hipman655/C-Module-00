@@ -1,18 +1,16 @@
 #ifndef PHONEBOOK_HPP
 #define PHONEBOOK_HPP
-#include <iostream>
+
 #include "Contact.hpp"
 
 class PhoneBook {
-public: 
-    PhoneBook();
-    ~PhoneBook();
-    void addContact();
-    void searchContact();
+public:
+	PhoneBook();
+	void addContact();
+	void searchContact() const;
 private:
-    static const int maxContacts = 8;
-    Contact contacts[maxContacts];
-    int contactCount;
+	Contact contacts[8];
+	int contactCount;
 };
-#endif
 
+#endif
