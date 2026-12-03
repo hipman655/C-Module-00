@@ -1,8 +1,9 @@
 #include "ShrubberyCreationForm.hpp"
 #include <fstream>
+#include <stdexcept>
 
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string &target)
-	: AForm("ShrubberyCreation", 145, 137), _target(target)
+	: AForm("ShrubberyCreationForm", 145, 137), _target(target)
 {
 }
 
@@ -32,6 +33,8 @@ void ShrubberyCreationForm::executeAction() const
 {
 	std::ofstream file((_target + "_shrubbery").c_str());
 	if (!file)
-		return;
+		throw std::runtime_error("could not create shrubbery file");
 	file << "       *\n      ***\n     *****\n    *******\n   *********\n      |||\n";
+	if (!file)
+		throw std::runtime_error("could not write shrubbery file");
 }

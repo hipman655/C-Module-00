@@ -3,24 +3,32 @@
 #include "AForm.hpp"
 #include <iostream>
 
-int main()
+static void runForm(Intern &intern, Bureaucrat &bureaucrat,
+					const std::string &formName, const std::string &target)
 {
-	Intern intern;
 	AForm *form = 0;
 	try
 	{
-		form = intern.makeForm("robotomy request", "Bender");
-		Bureaucrat bureaucrat("Director", 1);
+		form = intern.makeForm(formName, target);
 		bureaucrat.signForm(*form);
 		bureaucrat.executeForm(*form);
-		delete form;
-		form = 0;
-		intern.makeForm("unknown form", "Nobody");
 	}
 	catch (const std::exception &e)
 	{
-		std::cout << e.what() << std::endl;
-		delete form;
+		std::cout << "Could not create \"" << formName << "\": "
+				  << e.what() << std::endl;
 	}
+	delete form;
+}
+
+int main()
+{
+	Intern intern;
+	Bureaucrat director("Director", 1);
+
+	runForm(intern, director, "shrubbery creation", "garden");
+	runForm(intern, director, "robotomy request", "Bender");
+	runForm(intern, director, "presidential pardon", "Arthur Dent");
+	runForm(intern, director, "unknown form", "Nobody");
 	return 0;
 }

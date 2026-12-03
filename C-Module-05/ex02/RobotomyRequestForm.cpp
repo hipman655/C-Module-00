@@ -2,7 +2,7 @@
 #include <cstdlib>
 
 RobotomyRequestForm::RobotomyRequestForm(const std::string &target)
-	: AForm("RobotomyRequest", 72, 45), _target(target)
+	: AForm("RobotomyRequestForm", 72, 45), _target(target)
 {
 }
 

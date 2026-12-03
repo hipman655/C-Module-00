@@ -1,7 +1,7 @@
 #include "PresidentialPardonForm.hpp"
 
 PresidentialPardonForm::PresidentialPardonForm(const std::string &target)
-	: AForm("PresidentialPardon", 25, 5), _target(target)
+	: AForm("PresidentialPardonForm", 25, 5), _target(target)
 {
 }
 
