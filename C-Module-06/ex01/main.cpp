@@ -13,7 +13,7 @@ int main()
     Data    student;
 
     student.id = 42;
-    student.name = "hajmoham";
+    student.name = "haiqbal";
     student.score = 125.5;
 
     Data*   original = &student;
@@ -48,7 +48,7 @@ int main()
 
 
     std::cout << "\n========== Same Object, Not a Copy ==========\n";
-    back->name = "Changed through back";   // change it using the NEW pointer...
+    back->name = "Pachu";   // change it using the NEW pointer...
 
     std::cout << "student.name is now: " << student.name << std::endl;   // ...and the ORIGINAL object changed
 

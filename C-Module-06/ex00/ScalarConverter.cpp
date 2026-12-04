@@ -1,5 +1,6 @@
 #include "ScalarConverter.hpp"
 #include <cstdlib>  // std::strtod - string -> double
+#include <cerrno>   // errno / ERANGE - detect values outside double range
 #include <cmath>    // std::floor, std::fabs
 #include <limits>   // std::numeric_limits - min/max of each type, infinity
 #include <iomanip>  // std::setprecision, std::fixed
@@ -187,15 +188,20 @@ static void printInt(double value)
 }
 
 // float: nan -> "nanf", inf -> "+inff" / "-inff", else the number + "f"
-static void printFloat(float value)
+static void printFloat(double value)
 {
     std::cout << "float: ";
     if (isNan(value))
         std::cout << "nan";
     else if (isInf(value))
         std::cout << (value > 0 ? "+inf" : "-inf");
+    else if (std::fabs(value) > std::numeric_limits<float>::max())
+    {
+        std::cout << "impossible" << std::endl;
+        return;
+    }
     else
-        printNumber(value, 7);
+        printNumber(static_cast<float>(value), 7);
     std::cout << "f" << std::endl;
 }
 
@@ -212,12 +218,25 @@ static void printDouble(double value)
     std::cout << std::endl;
 }
 
+static void printConversions(double value)
+{
+    printChar(value);
+    printInt(value);
+    printFloat(value);
+    printDouble(value);
+}
+
 static void printImpossible()
 {
     std::cout << "char: impossible" << std::endl;
     std::cout << "int: impossible" << std::endl;
     std::cout << "float: impossible" << std::endl;
     std::cout << "double: impossible" << std::endl;
+}
+
+static bool doubleOverflow(double value)
+{
+    return (errno == ERANGE && isInf(value));
 }
 
 
@@ -241,59 +260,53 @@ void ScalarConverter::convert(const std::string& literal)
     {
         char    c = (literal.length() == 3) ? literal[1] : literal[0]; // 'a' -> take the middle, a -> take it
 
-        printChar(static_cast<double>(c));
-        printInt(static_cast<double>(c));
-        printFloat(static_cast<float>(c));
-        printDouble(static_cast<double>(c));
+        printConversions(static_cast<double>(c));
     }
     else if (type == INT)
     {
-        double  check = std::strtod(literal.c_str(), NULL); // read as double first, to see if it fits in an int
+        errno = 0;
+        double  check = std::strtod(literal.c_str(), NULL);
 
+        if (doubleOverflow(check))
+        {
+            printImpossible();
+            return;
+        }
         if (check < std::numeric_limits<int>::min() || check > std::numeric_limits<int>::max())
         {
-            // Looks like an int, but too big for one (int overflow) -> treat it as a double.
-            printChar(check);
-            printInt(check);   // -> "impossible"
-            printFloat(static_cast<float>(check));
-            printDouble(check);
+            printConversions(check);
             return;
         }
         int     n = static_cast<int>(check);
 
-        printChar(static_cast<double>(n));
-        printInt(static_cast<double>(n));
-        printFloat(static_cast<float>(n));
-        printDouble(static_cast<double>(n));
+        printConversions(static_cast<double>(n));
     }
     else if (type == FLOAT)
     {
-        double  check = std::strtod(literal.c_str(), NULL); // strtod also reads "nanf"/"inff" and stops at the 'f'
+        errno = 0;
+        double  check = std::strtod(literal.c_str(), NULL);
 
-        if (!isInf(check) && std::fabs(check) > std::numeric_limits<float>::max())
+        if (doubleOverflow(check))
         {
-            printImpossible(); // written as a float, but too big for a float (overflow)
+            printImpossible();
             return;
         }
-        float   f = static_cast<float>(check);
-
-        printChar(static_cast<double>(f));
-        printInt(static_cast<double>(f));
-        printFloat(f);
-        printDouble(static_cast<double>(f));
+        if (!isNan(check) && !isInf(check)
+            && std::fabs(check) <= std::numeric_limits<float>::max())
+            check = static_cast<double>(static_cast<float>(check));
+        printConversions(check);
     }
     else if (type == DOUBLE)
     {
+        errno = 0;
         double  d = std::strtod(literal.c_str(), NULL);
-
-        printChar(d);
-        printInt(d);
-        if (!isNan(d) && !isInf(d) && std::fabs(d) > std::numeric_limits<float>::max())
-            std::cout << "float: impossible" << std::endl; // fits in a double, too big for a float
-        else
-            printFloat(static_cast<float>(d));
-        printDouble(d);
+        if (doubleOverflow(d))
+        {
+            printImpossible();
+            return;
+        }
+        printConversions(d);
     }
     else
-        printImpossible(); // not a literal we know ("hello", "4.2.1", "")
+        printImpossible();
 }
