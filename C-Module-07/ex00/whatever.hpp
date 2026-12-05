@@ -1,22 +1,22 @@
 #ifndef WHATEVER_HPP
 #define WHATEVER_HPP
 
-template <typename T>
-void swap(T& first, T& second)
+template <typename A>
+void swap(A& first, A& second)
 {
-	T temporary = first;
+	A temporary = first;
 	first = second;
 	second = temporary;
 }
 
-template <typename T>
-const T& min(const T& first, const T& second)
+template <typename B>
+const B& min(const B& first, const B& second)
 {
 	return (first < second) ? first : second;
 }
 
-template <typename T>
-const T& max(const T& first, const T& second)
+template <typename C>
+const C& max(const C& first, const C& second)
 {
 	return (first > second) ? first : second;
 }
