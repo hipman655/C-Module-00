@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <vector>
 #include "Span.hpp"
 
@@ -43,5 +44,13 @@ int main()
 	{
 		std::cout << "Insufficient values: " << error.what() << std::endl;
 	}
+
+	Span extremes(2);
+	extremes.addNumber(std::numeric_limits<int>::min());
+	extremes.addNumber(std::numeric_limits<int>::max());
+	std::cout << "Full int-range shortest span: "
+		<< extremes.shortestSpan() << std::endl;
+	std::cout << "Full int-range longest span: "
+		<< extremes.longestSpan() << std::endl;
 	return 0;
 }

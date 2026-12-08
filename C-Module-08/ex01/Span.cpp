@@ -41,15 +41,16 @@ unsigned int Span::shortestSpan() const
 	std::vector<int> sorted(_numbers);
 	std::sort(sorted.begin(), sorted.end());
 
-	long long shortest = static_cast<long long>(sorted[1]) - sorted[0];
+	unsigned int shortest = static_cast<unsigned int>(sorted[1])
+		- static_cast<unsigned int>(sorted[0]);
 	for (std::vector<int>::size_type index = 2; index < sorted.size(); ++index)
 	{
-		long long difference =
-			static_cast<long long>(sorted[index]) - sorted[index - 1];
+		unsigned int difference = static_cast<unsigned int>(sorted[index])
+			- static_cast<unsigned int>(sorted[index - 1]);
 		if (difference < shortest)
 			shortest = difference;
 	}
-	return static_cast<unsigned int>(shortest);
+	return shortest;
 }
 
 unsigned int Span::longestSpan() const
@@ -61,7 +62,6 @@ unsigned int Span::longestSpan() const
 		std::min_element(_numbers.begin(), _numbers.end());
 	std::vector<int>::const_iterator largest =
 		std::max_element(_numbers.begin(), _numbers.end());
-	long long difference =
-		static_cast<long long>(*largest) - static_cast<long long>(*smallest);
-	return static_cast<unsigned int>(difference);
+	return static_cast<unsigned int>(*largest)
+		- static_cast<unsigned int>(*smallest);
 }
