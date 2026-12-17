@@ -3,7 +3,7 @@ NAME = RPN
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS = main.cpp ReversePolishNotation.cpp
+SRCS = main.cpp RPN.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 all: $(NAME)
@@ -11,7 +11,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.cpp ReversePolishNotation.hpp
+%.o: %.cpp RPN.hpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:

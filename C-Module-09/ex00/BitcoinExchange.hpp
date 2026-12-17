@@ -7,6 +7,11 @@
 class BitcoinExchange
 {
 public:
+	BitcoinExchange();
+	BitcoinExchange(const BitcoinExchange& other);
+	BitcoinExchange& operator=(const BitcoinExchange& other);
+	~BitcoinExchange();
+
 	bool loadDatabase(const std::string& path);
 	bool processInputFile(const std::string& path) const;
 

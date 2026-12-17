@@ -1,4 +1,4 @@
-#include "ReversePolishNotation.hpp"
+#include "RPN.hpp"
 
 #include <climits>
 #include <list>
@@ -55,7 +55,26 @@ static bool applyOperation(std::stack<int, Container>& values, char operation)
 	return true;
 }
 
-bool ReversePolishNotation::evaluate(const std::string& expression,
+RPN::RPN()
+{
+}
+
+RPN::RPN(const RPN& other)
+{
+	(void)other;
+}
+
+RPN& RPN::operator=(const RPN& other)
+{
+	(void)other;
+	return *this;
+}
+
+RPN::~RPN()
+{
+}
+
+bool RPN::evaluate(const std::string& expression,
 	int& result) const
 {
 	std::istringstream input(expression);

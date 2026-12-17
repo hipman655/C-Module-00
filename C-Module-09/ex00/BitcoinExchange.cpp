@@ -58,6 +58,26 @@ static bool parseNumber(const std::string& text, double& value)
 		&& value <= std::numeric_limits<double>::max();
 }
 
+BitcoinExchange::BitcoinExchange()
+{
+}
+
+BitcoinExchange::BitcoinExchange(const BitcoinExchange& other) :
+	_rates(other._rates)
+{
+}
+
+BitcoinExchange& BitcoinExchange::operator=(const BitcoinExchange& other)
+{
+	if (this != &other)
+		_rates = other._rates;
+	return *this;
+}
+
+BitcoinExchange::~BitcoinExchange()
+{
+}
+
 bool BitcoinExchange::loadDatabase(const std::string& path)
 {
 	std::ifstream file(path.c_str());

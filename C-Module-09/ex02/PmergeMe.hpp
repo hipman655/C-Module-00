@@ -6,6 +6,11 @@
 class PmergeMe
 {
 public:
+	PmergeMe();
+	PmergeMe(const PmergeMe& other);
+	PmergeMe& operator=(const PmergeMe& other);
+	~PmergeMe();
+
 	bool parseArguments(int argc, char** argv);
 	bool sortAndDisplay() const;
 

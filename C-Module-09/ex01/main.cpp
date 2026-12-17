@@ -1,4 +1,4 @@
-#include "ReversePolishNotation.hpp"
+#include "RPN.hpp"
 
 #include <iostream>
 
@@ -9,7 +9,7 @@ int main(int argc, char** argv)
 		std::cerr << "Error" << std::endl;
 		return 1;
 	}
-	ReversePolishNotation calculator;
+	RPN calculator;
 	int result = 0;
 	if (!calculator.evaluate(argv[1], result))
 	{

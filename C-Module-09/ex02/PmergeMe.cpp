@@ -28,6 +28,26 @@ static bool lessNode(const Node& left, const Node& right)
 	return left.value < right.value;
 }
 
+PmergeMe::PmergeMe()
+{
+}
+
+PmergeMe::PmergeMe(const PmergeMe& other) :
+	_values(other._values)
+{
+}
+
+PmergeMe& PmergeMe::operator=(const PmergeMe& other)
+{
+	if (this != &other)
+		_values = other._values;
+	return *this;
+}
+
+PmergeMe::~PmergeMe()
+{
+}
+
 template <typename Sequence>
 static std::size_t findId(const Sequence& values, std::size_t id)
 {
@@ -161,6 +181,11 @@ bool PmergeMe::parseArguments(int argc, char** argv)
 		{
 			if (token.empty())
 				return false;
+			for (std::string::size_type j = 0; j < token.size(); ++j)
+			{
+				if (token[j] < '0' || token[j] > '9')
+					return false;
+			}
 			errno = 0;
 			char* end = 0;
 			long value = std::strtol(token.c_str(), &end, 10);
@@ -183,17 +208,17 @@ bool PmergeMe::sortAndDisplay() const
 		node.id = i;
 		original.push_back(node);
 	}
-	std::vector<Node> vectorInput(original);
-	std::deque<Node> dequeInput;
-	for (std::size_t i = 0; i < original.size(); ++i)
-		dequeInput.push_back(original[i]);
 
 	std::cout << "Before: ";
 	printValues(original);
 	std::clock_t vectorStart = std::clock();
+	std::vector<Node> vectorInput(original);
 	std::vector<Node> vectorSorted = fordJohnsonSort<std::vector>(vectorInput);
 	std::clock_t vectorFinish = std::clock();
 	std::clock_t dequeStart = std::clock();
+	std::deque<Node> dequeInput;
+	for (std::size_t i = 0; i < original.size(); ++i)
+		dequeInput.push_back(original[i]);
 	std::deque<Node> dequeSorted = fordJohnsonSort<std::deque>(dequeInput);
 	std::clock_t dequeFinish = std::clock();
 
